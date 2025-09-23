@@ -6,9 +6,6 @@
 // Used in Assignemnt 2, Exercies A
 
 #include "./bridges.hpp" 
-#include <iostream>
-using std::cout; // for testing
-using std::endl; // for testing
 #include <vector>
 using std::vector;
 
@@ -43,11 +40,11 @@ bool checkset(vector<Bridge> & set){
             Bridge bridge2 = set[j];
             if(bridge1[0] == bridge2[0])
                 return false;
-            if(bridge1[1] == bridge2[0])
+            if(bridge1[1] == bridge2[1])
                 return false;
-            if(bridge1[0] < bridge2[1] && bridge1[1] > bridge2[0])
+            if(bridge1[0] < bridge2[0] && bridge1[1] > bridge2[1])
                 return false;
-            if(bridge1[0] > bridge2[1] && bridge1[1] < bridge2[0])
+            if(bridge1[0] > bridge2[0] && bridge1[1] < bridge2[1])
                 return false;
         }
     }
@@ -92,5 +89,5 @@ int bridges(int w,
 
     int ans = findMax(possibleSets);
 
-
+    return ans;
 }
