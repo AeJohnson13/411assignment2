@@ -5,25 +5,31 @@
 // Defines functinos for bridges.hpp
 // Used in Assignemnt 2, Exercies A
 
-#include "bridges.hpp" //
+#include "./bridges.hpp" 
 #include <iostream>
 using std::cout; // for testing
 using std::endl; // for testing
+#include <vector>
+using std::vector;
+
+vector<vector<Bridge>> subsets(const vector<Bridge> & bridges)
+{
+    int max = bridges.size();
+    vector<vector<Bridge>> result;
+    for(int i = 0; i < (1 << max ); i++) {
+        vector<Bridge> subset;
+    }
+}
+
+
+
+
+
 
 int bridges(int w,
             int e,
             const vector<Bridge> & bridges){
-    for(int listSize = 0; listSize < bridges.size(); listSize++) //go through each possible size bridge
-    {
-        for(auto bridge: bridges)
-        {
-            vector<Bridge> bridgelist;
-            for(int iterator = 0; iterator < listSize; iterator++)
-            {
-                
-                bridgelist.push_back(bridges[iterator%listSize]);
-            }
-            checkList(bridgelist);
-        }
-    }
+
+    vector<Bridge> allSubsets = subsets(bridges);
+    
 }
