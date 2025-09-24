@@ -10,10 +10,17 @@
 #include <vector>
 using std::vector;
 
-vector<vector<Bridge>> subsets(const vector<Bridge> &bridges)
+
+//  subsets
+//      given a vector of bridges will return a vector containing each
+//      possible vector of bridges makeable from the initial vector 
+//      
+//      this function is based on the subset function posted here: 
+//                              https://www.geeksforgeeks.org/dsa/backtracking-to-find-all-subsets/
+vector<vector<Bridge> > subsets(const vector<Bridge> &bridges)
 {
     int max = bridges.size();
-    vector<vector<Bridge>> result;
+    vector<vector<Bridge> > result;
 
     for (int i = 0; i < (1 << max); i++)
     {
@@ -32,6 +39,9 @@ vector<vector<Bridge>> subsets(const vector<Bridge> &bridges)
     return result;
 }
 
+//  checkset
+//      given a vector of bridges will return true if all vectors can be built
+//      i.e. bridges aren't crossing and don't connect to the same city twice
 bool checkset(vector<Bridge> &set)
 {
     int n = set.size();
@@ -54,7 +64,11 @@ bool checkset(vector<Bridge> &set)
     return true;
 }
 
-int findMax(vector<vector<Bridge>> possibleSets)
+
+//  findMax
+//      given a vector of vector of bridges, will return the highest sum of 
+//      bridge tolls for a single vector of bridges
+int findMax(vector<vector<Bridge> > possibleSets)
 {
     int maximum = 0;
     for (auto currentSet : possibleSets)
@@ -70,14 +84,19 @@ int findMax(vector<vector<Bridge>> possibleSets)
     return maximum;
 }
 
+
+// bridges
+//      given the integers representing the number of cities on the west
+//      and east bank, and a vector of descriptions of bridges. Returns the 
+//      maximum total toll that can be collected from a legal set of bridges
 int bridges(int w,
             int e,
             const vector<Bridge> &bridges)
 {
 
-    vector<vector<Bridge>> allSubsets = subsets(bridges);
+    vector<vector<Bridge> > allSubsets = subsets(bridges);
 
-    vector<vector<Bridge>> possibleSets;
+    vector<vector<Bridge> > possibleSets;
 
     for (auto currentSet : allSubsets)
     {

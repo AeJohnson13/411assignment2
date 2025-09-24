@@ -12,31 +12,27 @@
 // for std::vector
 
 
-// each Bridge is represented by a 3-vector of integers
-using Bridge = vector<int>;
+// each Bridge is represented by a vector of integers, 
+// will always have size 3
+using Bridge = std::vector<int>;
 
 // subsets
-//      given a vector of bridges will return a vector containing each
-//      possible vector of bridges makeable from the initial vector 
-std::vector<std::vector<Bridge>> subsets(const std::vector<Bridge> &bridges);
+//  Implementation in source file
+std::vector<std::vector<Bridge> > subsets(const std::vector<Bridge> &bridges);
 
 //  checkset
-//      given a vector of bridges will return true if all vectors can be built
-//      i.e. bridges aren't crossing and don't connect to the same city twice
+//  Implementation in source file
 bool checkset(std::vector<Bridge> & set);
 
 //  findMax
-//      given a vector of vector of bridges, will return the highest sum of 
-//      bridge tolls for a single vector of bridges
-int findMax(std::vector<std::vector<Bridge>> possibleSets);
+//  Implementation in source file
+int findMax(std::vector<std::vector<Bridge> > possibleSets);
 
 
 // bridges
-//      given the integers representing the number of cities on the west
-//      and east bank, and a vector of descriptions of bridges. Returns the 
-//      maximum total toll that can be collected from a legal set of bridges
+// Implementation in source file
 int bridges(int w,
             int e,
-            const vector<Bridge> & bridges);
+            const std::vector<Bridge> & bridges);
 
 #endif //#ifndef FILE_BRIDGES_HPP_INCLUDED
